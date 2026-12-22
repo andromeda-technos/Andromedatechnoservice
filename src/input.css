@@ -1,0 +1,100 @@
+/*
+ * src/input.css — sumber CSS. Jangan edit css/app.css langsung: file itu hasil build.
+ * Jalankan `npm run build:css` setelah menambah class baru di HTML/JS.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  :focus-visible { outline: 2px solid #8BD3FF; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-11 text-sm font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed select-none; }
+  .btn-primary { @apply btn bg-ink text-bg hover:bg-glow; }
+  .btn-ghost { @apply btn border border-line-2 text-ink-2 hover:text-ink hover:border-line-3 bg-transparent; }
+  .btn-danger { @apply btn border border-danger/40 text-danger hover:bg-danger-bg bg-transparent; }
+  .btn-sm { @apply h-9 px-3 rounded-lg text-xs; }
+  .field { @apply w-full h-11 rounded-xl bg-surface border border-line px-3.5 text-sm text-ink placeholder:text-ink-4 focus:border-line-3 focus:outline-none transition-colors; }
+  .label { @apply block text-xs font-medium text-ink-3 mb-1.5; }
+  .card { @apply rounded-2xl border border-line bg-card; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line-2 px-2.5 py-0.5 text-[11px] font-medium text-ink-2; }
+  .nav-item { @apply flex items-center gap-3 rounded-xl px-3 h-10 text-sm text-ink-3 hover:text-ink hover:bg-card transition-colors; }
+  .nav-item.aktif { @apply text-ink bg-card; }
+  .nav-item.aktif svg { color: #8BD3FF; }
+  .tab-m { @apply flex flex-1 flex-col items-center justify-center gap-1 text-[11px] text-ink-4 h-full; }
+  .tab-m.aktif { @apply text-ink; }
+  .tab-m.aktif svg { color: #8BD3FF; }
+  /* Stage 2 */
+  .switch { @apply relative inline-flex h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-line-2 bg-surface transition-colors; }
+  .switch::after { content: ''; @apply absolute left-0.5 top-0.5 h-[18px] w-[18px] rounded-full bg-ink-4 transition-transform; }
+  .switch:checked { @apply border-ok/60 bg-ok-bg; }
+  .switch:checked::after { @apply translate-x-5 bg-ok; }
+  .switch:disabled { @apply cursor-not-allowed opacity-50; }
+  .seg { @apply inline-flex rounded-xl border border-line bg-surface p-1; }
+  .seg > button { @apply h-9 rounded-lg px-3 text-sm text-ink-3; }
+  .seg > button.aktif { @apply bg-card text-ink; }
+  .kpi { @apply card p-3 text-left transition-colors hover:border-line-2 sm:p-4; }
+  .kpi.aktif { @apply border-accent/50; }
+  .st { @apply chip whitespace-nowrap; }
+  .st-draft { @apply text-ink-3; }
+  .st-pending_payment { @apply border-warn/40 text-warn; }
+  .st-paid { @apply border-accent/50 text-accent; }
+  .st-in_progress { @apply border-line-3 text-ink; }
+  .st-delivered { @apply border-ok/40 text-ok; }
+  .st-cancelled { @apply border-danger/40 text-danger; }
+  .wa-ya { @apply chip whitespace-nowrap border-ok/40 text-ok; }
+  .wa-tidak { @apply chip whitespace-nowrap border-danger/40 text-danger; }
+  .wa-belum { @apply chip whitespace-nowrap text-ink-4; }
+  .wa-preview { @apply relative max-w-sm whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-[#0B3B2E] px-4 py-3 text-sm leading-relaxed text-[#E7FFF3]; }
+  .tbl { @apply w-full text-left text-sm; }
+  .tbl th { @apply border-b border-line px-3 py-2.5 text-xs font-medium text-ink-4; }
+  .tbl td { @apply border-b border-line/60 px-3 py-3 align-middle; }
+  .scroll-x { @apply flex gap-2 overflow-x-auto pb-1; scrollbar-width: none; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+}
+
+/* Spinner di tombol sibuk */
+.spinner { width: 14px; height: 14px; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: putar .7s linear infinite; display: inline-block; }
+@keyframes putar { to { transform: rotate(360deg); } }
+
+/* Toast */
+.toast { animation: masuk .2s ease-out; }
+.toast-out { opacity: 0; transform: translateY(6px); transition: all .25s ease; }
+@keyframes masuk { from { opacity: 0; transform: translateY(6px); } }
+
+/* Pergantian halaman */
+.page { animation: halaman .18s ease-out; }
+@keyframes halaman { from { opacity: 0; transform: translateY(4px); } }
+
+/* Login: cincin "black hole" */
+.bh { position: relative; width: min(72vw, 420px); aspect-ratio: 1; }
+.bh::before, .bh::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; }
+.bh::before {
+  background: conic-gradient(from 0deg, transparent 0 20%, rgba(232,234,238,.9) 32%, transparent 44%, transparent 62%, rgba(160,167,180,.6) 74%, transparent 86%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  filter: blur(.4px) drop-shadow(0 0 18px rgba(232,234,238,.45));
+  animation: putar 14s linear infinite;
+}
+.bh::after { inset: 18%; background: radial-gradient(circle, #050507 55%, rgba(5,5,7,0) 72%); box-shadow: 0 0 120px 30px rgba(232,234,238,.06); }
+.bh .flare { position: absolute; left: -30%; right: -30%; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,234,238,.75), transparent); transform-origin: center; animation: flare 3.2s ease-out both; }
+.bh.cepat::before { animation-duration: 1.6s; }
+@keyframes flare { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+.bintang { background-image: radial-gradient(1px 1px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 72% 12%, #fff6, transparent), radial-gradient(1px 1px at 42% 78%, #fff5, transparent), radial-gradient(1px 1px at 88% 64%, #fff7, transparent), radial-gradient(1px 1px at 24% 52%, #fff4, transparent), radial-gradient(1.5px 1.5px at 58% 36%, #fff9, transparent); }
+
+/* Ruang aman bawah di HP berponi */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+dialog.laci { animation: laci .22s ease-out; }
+@keyframes laci { from { transform: translateX(24px); opacity: 0; } }
+@media (max-width: 639px) { dialog.laci { border-left: 0; } @keyframes laci { from { transform: translateY(24px); opacity: 0; } } }
+dialog::backdrop { background: rgba(5,5,7,.72); backdrop-filter: blur(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

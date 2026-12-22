@@ -1,0 +1,13 @@
+{
+  "name": "andromeda-backup-frontend",
+  "private": true,
+  "description": "Frontend statis Andromeda Backup (GitHub Pages). Backend: Google Apps Script REST API.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/app.css --minify && node tools/build-sw.js",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/app.css --watch",
+    "serve": "npx --yes http-server -p 5500 -c-1 ."
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

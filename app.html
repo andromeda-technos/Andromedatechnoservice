@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050507">
+  <meta name="robots" content="noindex">
+  <title>Panel · Andromeda Techno Service</title>
+  <!-- preconnect: buka koneksi ke server API & font lebih awal supaya panggilan pertama lebih cepat -->
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+  <!-- PWA: identitas aplikasi + ikon layar utama (dari logo asli, hanya diubah ukurannya) -->
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Andromeda">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="min-h-dvh">
+  <!-- Login: layar penuh, tanpa menu -->
+  <main id="layar-tamu" hidden></main>
+
+  <!-- Panel setelah login: sidebar di desktop, tab bawah di HP -->
+  <div id="layar-panel" class="min-h-dvh lg:pl-64" hidden>
+    <aside class="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col border-r border-line bg-surface/60 px-4 py-6">
+      <a href="#/beranda" class="flex items-center gap-3 px-2 mb-8" aria-label="Beranda panel">
+        <span id="logo-slot" class="grid h-9 w-9 place-items-center rounded-full border border-line-2 font-display text-[10px] tracking-widest text-ink-3">LOGO</span>
+        <span class="leading-tight">
+          <span class="block font-display text-[13px] tracking-[.2em]">ANDROMEDA</span>
+          <span class="block text-[11px] text-ink-4">Panel internal</span>
+        </span>
+      </a>
+      <nav id="nav-desktop" class="flex flex-col gap-1" aria-label="Menu utama"></nav>
+      <div class="mt-auto rounded-xl border border-line p-3">
+        <p id="sb-nama" class="text-sm font-medium truncate"></p>
+        <p id="sb-peran" class="text-xs text-ink-4 capitalize"></p>
+      </div>
+    </aside>
+
+    <header class="lg:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/85 px-4 backdrop-blur">
+      <span class="font-display text-[13px] tracking-[.2em]">ANDROMEDA</span>
+      <span id="hd-peran" class="chip capitalize"></span>
+    </header>
+
+    <div id="banner-darurat" class="hidden border-b border-warn/30 bg-warn-bg px-4 py-2 text-xs text-warn">
+      Kamu masuk dengan akses darurat (berlaku 2 jam). Pakai hanya untuk memulihkan akun owner.
+    </div>
+
+    <div id="banner-offline" class="hidden border-b border-line bg-surface px-4 py-2 text-xs text-ink-2" role="status" aria-live="polite"></div>
+
+    <main id="app" class="mx-auto max-w-content px-4 pt-6 pb-28 lg:px-8 lg:pb-12"></main>
+
+    <nav id="nav-mobile" class="lg:hidden fixed inset-x-0 bottom-0 z-30 flex h-16 border-t border-line bg-bg/90 backdrop-blur pb-safe" aria-label="Menu utama"></nav>
+  </div>
+
+  <!-- Dialog serbaguna (konfirmasi, form, sandi sementara) -->
+  <dialog id="dlg" class="w-[min(92vw,28rem)] rounded-2xl border border-line-2 bg-card p-0 text-ink"></dialog>
+
+  <!-- Laci detail (order, kontak): kanan di desktop, penuh di HP -->
+  <dialog id="laci" class="laci m-0 ml-auto h-dvh max-h-dvh w-full max-w-xl border-l border-line-2 bg-card p-0 text-ink sm:w-[min(100vw,36rem)]"></dialog>
+
+  <!-- Versi baru panel sudah diunduh di belakang layar → tawarkan muat ulang (tidak dipaksa) -->
+  <div id="banner-update" class="hidden fixed inset-x-0 bottom-20 z-40 mx-auto w-[min(92vw,24rem)] items-center gap-3 rounded-xl border border-line-2 bg-card px-4 py-3 text-sm shadow-xl lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0" role="status">
+    <span class="min-w-0 flex-1 text-ink-2">Versi baru panel siap dipakai.</span>
+    <button type="button" data-muat-ulang class="btn-primary btn-sm shrink-0">Muat ulang</button>
+  </div>
+
+  <div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-20 z-50 mx-auto flex w-[min(92vw,24rem)] flex-col gap-2 lg:bottom-6 lg:right-6 lg:left-auto lg:mx-0" aria-live="polite"></div>
+
+  <noscript><p class="p-6 text-center text-ink-2">Panel ini butuh JavaScript aktif.</p></noscript>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/panel-katalog.js" defer></script>
+  <script src="js/panel-order.js" defer></script>
+  <script src="js/panel-crm.js" defer></script>
+  <script src="js/panel-wa.js" defer></script>
+  <script src="js/panel-kupon.js" defer></script>
+  <script src="js/panel-langganan.js" defer></script>
+  <script src="js/dokumen.js" defer></script>
+  <script src="js/panel-laporan.js" defer></script>
+  <script src="js/panel-workspace.js" defer></script>
+  <script src="js/panel-website.js" defer></script>
+</body>
+</html>

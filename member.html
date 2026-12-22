@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050507">
+  <!-- noindex: Member Area berisi data pelanggan, jangan sampai masuk Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Member Area · Andromeda Techno Service</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="min-h-dvh">
+  <!-- Masuk: nomor WhatsApp → kode OTP -->
+  <main id="m-tamu" hidden></main>
+
+  <!-- Setelah masuk: sidebar di desktop, tab bawah di HP -->
+  <div id="m-panel" class="min-h-dvh lg:pl-64" hidden>
+    <aside class="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-surface/60 px-4 py-6 lg:flex">
+      <a href="#/beranda" class="mb-8 flex items-center gap-3 px-2" aria-label="Beranda member">
+        <span data-logo class="grid h-9 w-9 place-items-center rounded-full border border-line-2 font-display text-[10px] tracking-widest text-ink-3">LOGO</span>
+        <span class="leading-tight">
+          <span class="block font-display text-[13px] tracking-[.2em]">ANDROMEDA</span>
+          <span class="block text-[11px] text-ink-4">Member Area</span>
+        </span>
+      </a>
+      <nav id="m-nav-desktop" class="flex flex-col gap-1" aria-label="Menu member"></nav>
+      <div class="mt-auto rounded-xl border border-line p-3">
+        <p data-nama class="truncate text-sm font-medium"></p>
+        <p data-wa class="font-mono text-xs text-ink-4"></p>
+      </div>
+    </aside>
+
+    <header class="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/85 px-4 backdrop-blur lg:hidden">
+      <span class="font-display text-[13px] tracking-[.2em]">ANDROMEDA</span>
+      <span class="chip">Member</span>
+    </header>
+
+    <div id="m-offline" class="hidden border-b border-line bg-surface px-4 py-2 text-xs text-ink-2" role="status" aria-live="polite"></div>
+    <main id="m-app" class="mx-auto max-w-content px-4 pb-28 pt-6 lg:px-8 lg:pb-12"></main>
+
+    <nav id="m-nav-mobile" class="pb-safe fixed inset-x-0 bottom-0 z-30 flex h-16 border-t border-line bg-bg/90 backdrop-blur lg:hidden" aria-label="Menu member"></nav>
+  </div>
+
+  <dialog id="dlg" class="w-[min(94vw,32rem)] rounded-2xl border border-line-2 bg-card p-0 text-ink"></dialog>
+  <div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-20 z-50 mx-auto flex w-[min(92vw,24rem)] flex-col gap-2 lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0" aria-live="polite"></div>
+  <noscript><p class="p-6 text-center text-ink-2">Member Area butuh JavaScript aktif.</p></noscript>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/member.js" defer></script>
+</body>
+</html>
